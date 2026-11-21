@@ -1,6 +1,6 @@
-(ns ys.v0.fs
+(ns ys.base.fs
   (:require [clojure.string :as str]
-            [ys.v0.util :as util])
+            [ys.base.util :as util])
   (:refer-clojure :exclude [abs empty? find read]))
 
 ;;------------------------------------------------------------------------------

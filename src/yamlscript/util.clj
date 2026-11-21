@@ -1,2 +1,2 @@
 (ns yamlscript.util
-  (:require [ys.v0.util :refer :all]))
+  (:require [ys.base.util :refer :all]))

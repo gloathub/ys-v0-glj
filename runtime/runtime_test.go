@@ -63,16 +63,16 @@ func TestMathFunctions(t *testing.T) {
 	Load()
 	eval := glj.Var("clojure.core", "eval")
 	for _, tc := range []struct{ expression, want string }{
-		{`(ys.v0.std/round -1.5)`, `-1`},
-		{`(ys.v0.std/round -0.5)`, `0`},
-		{`(ys.v0.std/round 1.5)`, `2`},
-		{`(ys.v0.std/floor -1.5)`, `-2.0`},
-		{`(ys.v0.std/pow 2 10)`, `1024`},
-		{`(integer? (ys.v0.std/pow 2 10))`, `true`},
-		{`(ys.v0.std/pow 4 0.5)`, `2.0`},
-		{`(ys.v0.std/pow 2 -3)`, `0.125`},
-		{`(ys.v0.std/pow 2 3 2)`, `512`},
-		{`(ys.v0.std/sqrt 81)`, `9.0`},
+		{`(ys.base.std/round -1.5)`, `-1`},
+		{`(ys.base.std/round -0.5)`, `0`},
+		{`(ys.base.std/round 1.5)`, `2`},
+		{`(ys.base.std/floor -1.5)`, `-2.0`},
+		{`(ys.base.std/pow 2 10)`, `1024`},
+		{`(integer? (ys.base.std/pow 2 10))`, `true`},
+		{`(ys.base.std/pow 4 0.5)`, `2.0`},
+		{`(ys.base.std/pow 2 -3)`, `0.125`},
+		{`(ys.base.std/pow 2 3 2)`, `512`},
+		{`(ys.base.std/sqrt 81)`, `9.0`},
 		{`(clojure.math/get-exponent 8)`, `3`},
 	} {
 		t.Run(tc.expression, func(t *testing.T) {
@@ -90,28 +90,28 @@ func TestSetOperators(t *testing.T) {
 		expression string
 		want       string
 	}{
-		{`(ys.v0.std/add+ #{1 2} [2 3])`, `#{1 2 3}`},
-		{`(ys.v0.std/add+ [1 1] #{2})`, `[1 1 2]`},
-		{`(ys.v0.std/sub+ #{1 2 3} '(2 3))`, `#{1}`},
-		{`(ys.v0.std/sub+ [nil false 1] #{nil false})`, `[1]`},
-		{`(ys.v0.std/mul+ #{nil false 1} [nil false])`, `#{nil false}`},
-		{`(ys.v0.std/mul+ [3 1 3 2] #{3})`, `[3 3]`},
-		{`(ys.v0.std/mul+ '(3 1 3 2) #{3})`, `(3 3)`},
-		{`(vector? (ys.v0.std/mul+ [1] #{}))`, `true`},
-		{`(seq? (ys.v0.std/sub+ '(1) #{1}))`, `true`},
-		{`(ys.v0.std/sub+ #{nil false 1} nil false)`, `#{1}`},
-		{`(ys.v0.std/mul+ [3 1 3 2] #{1 3} #{3})`, `[3 3]`},
-		{`(ys.v0.std/lt #{} #{1} #{1 2})`, `true`},
-		{`(ys.v0.std/le #{1} #{1})`, `true`},
-		{`(ys.v0.std/gt #{1 2} #{1} #{})`, `true`},
-		{`(ys.v0.std/ge #{1} #{1})`, `true`},
-		{`(ys.v0.std/lt #{1} #{2 3})`, `false`},
-		{`(ys.v0.std/lt #{1} #{1})`, `false`},
-		{`(ys.v0.std/gt #{1} #{1})`, `false`},
-		{`((ys.v0.std/lt #{1 2}) #{1})`, `true`},
-		{`((ys.v0.std/ge #{1}) #{1})`, `true`},
-		{`(apply ys.v0.std/lt (range 10000))`, `true`},
-		{`(ys.v0.std/lt 2 1 #{})`, `false`},
+		{`(ys.base.std/add+ #{1 2} [2 3])`, `#{1 2 3}`},
+		{`(ys.base.std/add+ [1 1] #{2})`, `[1 1 2]`},
+		{`(ys.base.std/sub+ #{1 2 3} '(2 3))`, `#{1}`},
+		{`(ys.base.std/sub+ [nil false 1] #{nil false})`, `[1]`},
+		{`(ys.base.std/mul+ #{nil false 1} [nil false])`, `#{nil false}`},
+		{`(ys.base.std/mul+ [3 1 3 2] #{3})`, `[3 3]`},
+		{`(ys.base.std/mul+ '(3 1 3 2) #{3})`, `(3 3)`},
+		{`(vector? (ys.base.std/mul+ [1] #{}))`, `true`},
+		{`(seq? (ys.base.std/sub+ '(1) #{1}))`, `true`},
+		{`(ys.base.std/sub+ #{nil false 1} nil false)`, `#{1}`},
+		{`(ys.base.std/mul+ [3 1 3 2] #{1 3} #{3})`, `[3 3]`},
+		{`(ys.base.std/lt #{} #{1} #{1 2})`, `true`},
+		{`(ys.base.std/le #{1} #{1})`, `true`},
+		{`(ys.base.std/gt #{1 2} #{1} #{})`, `true`},
+		{`(ys.base.std/ge #{1} #{1})`, `true`},
+		{`(ys.base.std/lt #{1} #{2 3})`, `false`},
+		{`(ys.base.std/lt #{1} #{1})`, `false`},
+		{`(ys.base.std/gt #{1} #{1})`, `false`},
+		{`((ys.base.std/lt #{1 2}) #{1})`, `true`},
+		{`((ys.base.std/ge #{1}) #{1})`, `true`},
+		{`(apply ys.base.std/lt (range 10000))`, `true`},
+		{`(ys.base.std/lt 2 1 #{})`, `false`},
 	}
 	eval := glj.Var("clojure.core", "eval")
 	for _, tc := range cases {
@@ -125,7 +125,7 @@ func TestSetOperators(t *testing.T) {
 	for _, op := range []string{"lt", "le", "gt", "ge"} {
 		for _, args := range []string{`#{1} [1]`, `[1] #{1}`} {
 			expression := fmt.Sprintf(
-				`(try (ys.v0.std/%s %s) false (catch go/any _ true))`,
+				`(try (ys.base.std/%s %s) false (catch go/any _ true))`,
 				op, args,
 			)
 			t.Run(expression, func(t *testing.T) {
@@ -155,7 +155,7 @@ func TestPlatformArgsPreferHostedCommandLineArgs(t *testing.T) {
 		}
 	}()
 
-	got := fmt.Sprint(glj.Var("ys.v0.platform", "args").Invoke())
+	got := fmt.Sprint(glj.Var("ys.base.platform", "args").Invoke())
 	if got != `["first" "second"]` {
 		t.Fatalf(
 			"platform args: got %q, want %q",
@@ -167,13 +167,13 @@ func TestPlatformArgsPreferHostedCommandLineArgs(t *testing.T) {
 
 func TestLoadAndNativeBackends(t *testing.T) {
 	Load()
-	target := lang.FindOrCreateNamespace(lang.NewSymbol("ys-v0-glj.runtime-test"))
+	target := lang.FindOrCreateNamespace(lang.NewSymbol("ys-glj.runtime-test"))
 	bindings := lang.NewMap(glj.Var("clojure.core", "*ns*"), target)
 	glj.Var("clojure.core", "push-thread-bindings").Invoke(bindings)
 	defer glj.Var("clojure.core", "pop-thread-bindings").Invoke()
-	glj.Var("ys.v0", "init").Invoke()
+	glj.Var(fmt.Sprintf("ys.v%d", APIVersion), "init").Invoke()
 
-	if got := fmt.Sprint(glj.Var("ys.v0.platform", "arch").Invoke()); got != goruntime.GOARCH {
+	if got := fmt.Sprint(glj.Var("ys.base.platform", "arch").Invoke()); got != goruntime.GOARCH {
 		t.Fatalf("platform arch: got %q, want %q", got, goruntime.GOARCH)
 	}
 	wantCWD, err := os.Getwd()
@@ -181,26 +181,26 @@ func TestLoadAndNativeBackends(t *testing.T) {
 		t.Fatal(err)
 	}
 	varGet := glj.Var("clojure.core", "var-get")
-	if got := fmt.Sprint(varGet.Invoke(glj.Var("ys.v0.global", "CWD"))); got != wantCWD {
+	if got := fmt.Sprint(varGet.Invoke(glj.Var("ys.base.global", "CWD"))); got != wantCWD {
 		t.Fatalf("runtime CWD: got %q, want %q", got, wantCWD)
 	}
-	if got := fmt.Sprint(varGet.Invoke(glj.Var("ys.v0.global", "RUN"))); got == "{}" {
+	if got := fmt.Sprint(varGet.Invoke(glj.Var("ys.base.global", "RUN"))); got == "{}" {
 		t.Fatal("runtime RUN was not initialized")
 	}
 
-	if got := fmt.Sprint(glj.Var("ys.v0.std", "len").Invoke("hello")); got != "5" {
+	if got := fmt.Sprint(glj.Var("ys.base.std", "len").Invoke("hello")); got != "5" {
 		t.Fatalf("len: got %q, want 5", got)
 	}
 	shortUse := lang.NewList(lang.NewSymbol("json"))
-	normalized := glj.Var("ys.v0.ys", "normalize-use-forms").Invoke(shortUse)
+	normalized := glj.Var("ys.base.ys", "normalize-use-forms").Invoke(shortUse)
 	if got := fmt.Sprint(normalized); got != "((ys.json :as json))" {
 		t.Fatalf("short use: got %q, want %q", got, "((ys.json :as json))")
 	}
-	glj.Var("ys.v0.std", "say").Invoke()
+	glj.Var("ys.base.std", "say").Invoke()
 
 	dir := filepath.Join(t.TempDir(), "nested", "directory")
-	glj.Var("ys.v0.fs", "mkdir-p").Invoke(dir)
-	if got := glj.Var("ys.v0.fs", "exists?").Invoke(dir); got != true {
+	glj.Var("ys.base.fs", "mkdir-p").Invoke(dir)
+	if got := glj.Var("ys.base.fs", "exists?").Invoke(dir); got != true {
 		t.Fatalf("filesystem backend did not create %s: %v", dir, got)
 	}
 
@@ -217,7 +217,7 @@ func TestLoadAndNativeBackends(t *testing.T) {
 		t.Fatalf("json encoding: got %q", got)
 	}
 
-	yamlData := glj.Var("ys.v0.yaml", "load").Invoke(
+	yamlData := glj.Var("ys.base.yaml", "load").Invoke(
 		"first: 1\nsecond:\n  - true\n  - null\n" +
 			"third: this long scalar must remain on one physical line " +
 			"even when it is longer than eighty characters\n",
@@ -227,7 +227,7 @@ func TestLoadAndNativeBackends(t *testing.T) {
 	); got != "1" {
 		t.Fatalf("yaml first value: got %q, want 1", got)
 	}
-	gotYAML := fmt.Sprint(glj.Var("ys.v0.yaml", "dump").Invoke(yamlData))
+	gotYAML := fmt.Sprint(glj.Var("ys.base.yaml", "dump").Invoke(yamlData))
 	if gotYAML != "first: 1\nsecond:\n- true\n- null\n"+
 		"third: this long scalar must remain on one physical line "+
 		"even when it is longer than eighty characters\n" {
@@ -244,5 +244,48 @@ func TestLoadAndNativeBackends(t *testing.T) {
 	}
 	if got := fmt.Sprint(mapValue(response, "body")); got != "hello over http" {
 		t.Fatalf("http body: got %q", got)
+	}
+}
+
+func TestLayers(t *testing.T) {
+	Load()
+	if want := len(Majors) - 1; APIVersion != want {
+		t.Fatalf("APIVersion %d does not match Majors %v", APIVersion, Majors)
+	}
+	varGet := glj.Var("clojure.core", "var-get")
+	for _, major := range Majors {
+		umbrella := fmt.Sprintf("ys.v%d", major)
+		t.Run(umbrella, func(t *testing.T) {
+			target := lang.FindOrCreateNamespace(
+				lang.NewSymbol("ys-glj.layer-test-" + umbrella),
+			)
+			bindings := lang.NewMap(glj.Var("clojure.core", "*ns*"), target)
+			glj.Var("clojure.core", "push-thread-bindings").Invoke(bindings)
+			defer glj.Var("clojure.core", "pop-thread-bindings").Invoke()
+			glj.Var(umbrella, "init").Invoke()
+
+			version := fmt.Sprint(varGet.Invoke(glj.Var(umbrella, "VERSION")))
+			if prefix := fmt.Sprintf("%d.", major); len(version) < 2 ||
+				version[:2] != prefix {
+				t.Fatalf("%s/VERSION %q is not a v%d version", umbrella, version, major)
+			}
+			referred, _ := target.GetMapping(lang.NewSymbol("VERSION")).(*lang.Var)
+			if referred == nil || fmt.Sprint(referred.Deref()) != version {
+				t.Fatalf("VERSION was not referred by %s/init", umbrella)
+			}
+
+			std := umbrella + ".std"
+			if got := fmt.Sprint(glj.Var(std, "len").Invoke("hello")); got != "5" {
+				t.Fatalf("%s/len: got %q, want 5", std, got)
+			}
+			say, _ := glj.Var(std, "say").(*lang.Var)
+			if say == nil || !say.IsMacro() {
+				t.Fatalf("%s/say is not a macro", std)
+			}
+			fs := umbrella + ".fs"
+			if got := glj.Var(fs, "exists?").Invoke(t.TempDir()); got != true {
+				t.Fatalf("%s/exists? did not see the temp dir", fs)
+			}
+		})
 	}
 }

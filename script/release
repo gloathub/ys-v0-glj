@@ -4,9 +4,9 @@ set -euo pipefail
 
 version=${1:?Usage: make release VERSION=x.y.z}
 root=$(cd "$(dirname "$0")/.." && pwd -P)
-allow_branch=${YS_V0_GLJ_RELEASE_ALLOW_BRANCH:-}
-dryrun=${YS_V0_GLJ_RELEASE_DRYRUN:-}
-resume=${YS_V0_GLJ_RELEASE_RESUME:-}
+allow_branch=${YS_GLJ_RELEASE_ALLOW_BRANCH:-}
+dryrun=${YS_GLJ_RELEASE_DRYRUN:-}
+resume=${YS_GLJ_RELEASE_RESUME:-}
 
 run() {
   printf '+'

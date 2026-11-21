@@ -5,6 +5,13 @@ the portable `org.yamlscript/ys.v0` sources with Go-native implementations of
 the runtime backends that are unavailable on Glojure, then commits the
 generated Go loaders as a normal Go module.
 
+The YAMLScript standard library lives in the shared `ys.base.*` namespaces
+with a thin `ys.vN.*` layer per major version over them (see
+`ys.base.layer` in YAMLScript). A module ships `ys.base.*` plus the layers
+and `ys.vN` umbrella of every major version up to its API version:
+`ys-v0-glj` (API 0) ships `ys.v0.*`; its sibling `ys-v1-glj` (API 1) ships
+`ys.v0.*` and `ys.v1.*`. Generated programs link exactly one of them.
+
 The generated `source/` tree is shipped too, allowing downstream Glojure AOT
 compilers to analyze programs against the exact runtime used by the loaders.
 The generated `bb/runtime.clj` bundles the unmodified portable upstream
@@ -13,13 +20,16 @@ sources for self-contained Babashka programs.
 Go programs load the runtime before requiring generated application code:
 
 ```go
-import ysv0 "github.com/gloathub/ys-v0-glj/runtime"
+import ysglj "github.com/gloathub/ys-v0-glj/runtime"
 
 func main() {
-    ysv0.Load()
+    ysglj.Load()
     // Require and invoke the generated application namespace.
 }
 ```
+
+`runtime.APIVersion` and `runtime.Majors` tell a program which `ys.vN`
+umbrellas the runtime provides.
 
 ## Development
 
@@ -31,13 +41,16 @@ make check-generated
 
 Change the upstream YAMLScript sources or the adaptations in `src/` and
 `patches/`, then regenerate instead of editing generated files.
-With `YS_V0_SOURCE` unset, generation downloads the Clojars JAR pinned by
-`YS-V0-VERSION` in `Makefile`.
+With `YS_SOURCE` unset, generation downloads the Clojars JAR pinned by
+`YS-VERSION` in `Makefile`.
 To generate and test against an unpublished YAMLScript source tree:
 
 ```bash
-make test YS_V0_SOURCE=/path/to/yamlscript/core/src
+make test YS_SOURCE=/path/to/yamlscript/core/src
 ```
+
+`YS-API` in `Makefile` is the API version of this module and must match the
+module name in `go.mod`; `script/generate` checks that.
 
 Gloat automatically uses this development checkout when it is located at
 `repos/ys-v0-glj` inside the Gloat repository.
@@ -52,7 +65,7 @@ The temporary YAMLScript changes are:
 - Wrap host vars in forwarding functions instead of interning their values,
   so Glojure can AOT-link them.
 - Route Glojure environment, working-directory, executable, argument, host,
-  OS, architecture, and PID access through the native `ys.v0.platform`
+  OS, architecture, and PID access through the native `ys.base.platform`
   namespace.
 - Route standard `read` and `write` through the native filesystem backend,
   preserving the `YS_MODULES` access checks.
@@ -71,10 +84,10 @@ make release VERSION=x.y.z
 The target updates the module `VERSION` in `Makefile`, regenerates and tests
 the runtime, verifies the committed generated files, commits the version
 change, creates the annotated root tag `vx.y.z`, and atomically pushes `main`
-and the tag. `YS-V0-VERSION` is the independently pinned YAMLScript runtime
+and the tag. `YS-VERSION` is the independently pinned YAMLScript runtime
 source version and is not changed by a module release.
 
-When updating `YS-V0-VERSION`, generate and test from the published JAR and
+When updating `YS-VERSION`, generate and test from the published JAR and
 commit the pin and generated files before running `make release`.
 Keep `ReadMe.md` as the sole readme file to avoid filename collisions in Go
 module archives.

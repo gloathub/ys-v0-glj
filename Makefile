@@ -6,7 +6,8 @@ include $M/init.mk
 
 GLOJURE-VERSION := 0.7.24
 GO-VERSION := 1.24.0
-YS-V0-VERSION := 0.3.6
+YS-API := 0
+YS-VERSION := 0.3.8
 VERSION := 0.1.9
 
 include $M/glojure.mk
@@ -21,8 +22,9 @@ generate: $(GLJ) $(GO) $(PERL) $(GLOJURE-SRC)
 	GLOJURE_SRC='$(abspath $(GLOJURE-SRC))' \
 	GO='$(abspath $(GO))' \
 	PERL='$(abspath $(PERL))' \
-	YS_V0_VERSION='$(YS-V0-VERSION)' \
-	YS_V0_SOURCE='$(YS_V0_SOURCE)' \
+	YS_API_VERSION='$(YS-API)' \
+	YS_VERSION='$(YS-VERSION)' \
+	YS_SOURCE='$(YS_SOURCE)' \
 	./script/generate
 
 test: generate
@@ -35,7 +37,8 @@ bench-json: $(GO)
 
 check-generated: generate
 	git diff --exit-code -- \
-	  babashka bb clojure yamlscript ys source runtime/namespaces.edn
+	  babashka bb clojure yamlscript ys source \
+	  runtime/namespaces.edn runtime/runtime.go
 
 # Use v=VERSION as the short version form, a=1 to release from the current
 # branch, and d=1 to preview release actions.
@@ -43,13 +46,13 @@ RELEASE-VERSION := \
   $(strip $(if $(filter command line,$(origin VERSION)),$(VERSION),\
     $(if $(filter command line,$(origin v)),$(v))))
 ifdef a
-export YS_V0_GLJ_RELEASE_ALLOW_BRANCH := 1
+export YS_GLJ_RELEASE_ALLOW_BRANCH := 1
 endif
 ifdef d
-export YS_V0_GLJ_RELEASE_DRYRUN := 1
+export YS_GLJ_RELEASE_DRYRUN := 1
 endif
 
-release-resume: export YS_V0_GLJ_RELEASE_RESUME := 1
+release-resume: export YS_GLJ_RELEASE_RESUME := 1
 
 release release-resume:
 	@$(if $(RELEASE-VERSION),,\
